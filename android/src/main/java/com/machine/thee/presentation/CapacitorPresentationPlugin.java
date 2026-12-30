@@ -64,11 +64,10 @@ public class CapacitorPresentationPlugin extends Plugin {
 
   @PluginMethod
   public void terminate(PluginCall call) {
-    if(display == null) {
-      return;
+    if(display != null) {
+      display.dismiss();
     }
-
-    display.dismiss();
+    call.resolve();
   }
 
   @PluginMethod
@@ -153,7 +152,7 @@ public class CapacitorPresentationPlugin extends Plugin {
       if(display != null) {
         display.sendMessage(call.getObject("data"));
       }
-
+      call.resolve();
   }
 
   @PluginMethod
