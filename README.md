@@ -1,6 +1,19 @@
 # Presentation API Capacitor Plugin
 This Capacitor plugin provides seamless integration with the Presentation API, enabling developers to display content on secondary screens, such as projectors or external displays, directly from their mobile and web applications.
 
+> Compad's fork of [TheeMachine/presentation-capacitor](https://github.com/TheeMachine/presentation-capacitor) (MIT).
+
+## Releasing
+
+Publish a GitHub release with a tag such as `v0.3.0`. The `publish.yml` workflow publishes that version to GitHub Packages.
+
+In the app, point the `@compadsoftware` scope at `https://npm.pkg.github.com` and run:
+
+```bash
+npm install @compadsoftware/compad-presentation-capacitor
+npx cap sync
+```
+
 ## Features
 * **Multiple Screen Support:** Easily present content on external displays or projectors.
 * **Customizable Content:** Display custom HTML, videos, or other types of media.
@@ -155,6 +168,6 @@ getDisplays() => Promise<{ displays: number; }>
 
 #### OpenOptions
 
-<code>{} & ( | { type: 'url'; url: string; } | { type: 'video'; videoOptions: { videoUrl: string; showControls?: boolean; }; } | { type: 'html'; html: string; } )</code>
+<code>{} & ( | { type: 'url'; url: string; } | { type: 'video'; videoOptions: { videoUrl: string; showControls?: boolean; }; } | { type: 'html'; html: string; } )</code>
 
 </docgen-api>
