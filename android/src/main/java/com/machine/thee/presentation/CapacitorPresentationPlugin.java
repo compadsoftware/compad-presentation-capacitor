@@ -76,7 +76,7 @@ public class CapacitorPresentationPlugin extends Plugin {
     OpenType type = getResultType(call.getString("type"));
     JSObject ret = new JSObject();
     // Already showing this page: opening again would only stack another WebView.
-    if (display != null && display.isShowing() && Objects.equals(display.url, call.getString("url"))) {
+    if (display != null && display.isShowing() && !display.loadFailed && Objects.equals(display.url, call.getString("url"))) {
       call.resolve(ret);
       return;
     }

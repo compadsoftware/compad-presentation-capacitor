@@ -26,6 +26,7 @@ public class SecondaryDisplay extends Presentation {
   private MyWebServer webServer;
   protected String url = "";
   protected String video = "";
+  protected boolean loadFailed = false;
   private WebView webView;
   private VideoView videoView;
 
@@ -95,6 +96,10 @@ public class SecondaryDisplay extends Presentation {
         @Override
         public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
           if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            // A missing image or script leaves the page usable; only a failed page needs a reload.
+            if (request.isForMainFrame()) {
+              loadFailed = true;
+            }
             capPlugin.notifyToFail(webView, error.getErrorCode());
           }
         }
