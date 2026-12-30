@@ -1,6 +1,6 @@
 {
-  "name": "presentation-capacitor",
-  "version": "0.1.4",
+  "name": "@compadsoftware/compad-presentation-capacitor",
+  "version": "0.3.0",
   "description": "Capacitor Plugin for presentation api",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
@@ -15,11 +15,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/TheeMachine/presentation-capacitor"
+    "url": "git+https://github.com/compadsoftware/compad-presentation-capacitor.git"
   },
-  "readme": "https://github.com/TheeMachine/presentation-capacitor#readme",
+  "readme": "https://github.com/compadsoftware/compad-presentation-capacitor#readme",
   "bugs": {
-    "url": "https://github.com/TheeMachine/presentation-capacitor/issues"
+    "url": "https://github.com/compadsoftware/compad-presentation-capacitor/issues"
   },
   "keywords": [
     "capacitor",
@@ -51,10 +51,10 @@
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "@capacitor/android": "^6.0.0",
-    "@capacitor/core": "^6.0.0",
-    "@capacitor/docgen": "^0.2.2",
-    "@capacitor/ios": "^6.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/docgen": "^0.3.0",
+    "@capacitor/ios": "^8.0.0",
     "eslint": "^8.57.0",
     "prettier": "^3.3.3",
     "prettier-plugin-java": "^2.6.4",
@@ -64,7 +64,7 @@
     "typescript": "^5.4.5"
   },
   "peerDependencies": {
-    "@capacitor/core": "^6.0.0"
+    "@capacitor/core": ">=7.0.0"
   },
   "prettier": "@ionic/prettier-config",
   "eslintConfig": {
@@ -74,5 +74,8 @@
     "android": {
       "src": "android"
     }
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }
