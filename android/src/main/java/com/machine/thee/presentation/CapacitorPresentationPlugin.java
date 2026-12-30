@@ -75,6 +75,11 @@ public class CapacitorPresentationPlugin extends Plugin {
   public void open(PluginCall call) {
     OpenType type = getResultType(call.getString("type"));
     JSObject ret = new JSObject();
+    // Already showing this page: opening again would only stack another WebView.
+    if (display != null && display.isShowing() && Objects.equals(display.url, call.getString("url"))) {
+      call.resolve(ret);
+      return;
+    }
     openSecondDisplay(display -> {
       try {
         Object data = null;
@@ -114,6 +119,9 @@ public class CapacitorPresentationPlugin extends Plugin {
         presentationDisplays = displayManager.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION);
         if (presentationDisplays.length > 0) {
           Log.d("presentationDisplays", String.valueOf(presentationDisplays[0]));
+          if (display != null) {
+            display.dismiss();
+          }
           display = new SecondaryDisplay(getContext(), presentationDisplays[0]);
           // Callback ile sonucu döndür
           callback.onDisplayReady(display);
